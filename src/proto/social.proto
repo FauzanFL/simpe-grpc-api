@@ -30,11 +30,11 @@ message Empty {}
 service SocialService {
     rpc GetPost (GetByIdRequest) returns (Post);
 
-    rpc ListPosts (Empty) returns (Post);
+    rpc ListPosts (Empty) returns (stream Post);
 
     rpc GetUser (GetByIdRequest) returns (User);
 
-    rpc ListUsers (Empty) returns (User);
+    rpc ListUsers (Empty) returns (stream User);
 
     rpc CreatePost (CreatePostRequest) returns (Post);
 }

@@ -5,7 +5,7 @@ let POST_ID = 0;
 
 export const postHandlers = {
     GetPost: (call, callback) => {
-        const post = posts.find((post) => post.id === call.request.id);
+        const post = posts.find((post) => post.id == call.request.id);
         if (!post) {
             return callback({
                 code: grpc.status.NOT_FOUND,
@@ -15,11 +15,11 @@ export const postHandlers = {
         callback(null, post);
     },
 
-    ListPost: (call) => {
+    ListPosts: (call) => {
         posts.forEach((post) => {
             call.write(post);
-            call.end();
         });
+        call.end();
     },
 
     CreatePost: (call, callback) => {

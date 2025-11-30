@@ -3,7 +3,7 @@ import { users } from "../data/mock_data.js";
 
 export const userHandlers = {
   GetUser: (call, callback) => {
-    const user = users.find((user) => user.id === call.request.id);
+    const user = users.find((user) => user.id == call.request.id);
     if (!user) {
       return callback({
         code: grpc.status.NOT_FOUND,
@@ -13,10 +13,10 @@ export const userHandlers = {
     callback(null, user);
   },
 
-  ListUser: (call) => {
+  ListUsers: (call) => {
     users.forEach((user) => {
       call.write(user);
-      call.end();
     });
+    call.end();
   },
 };
